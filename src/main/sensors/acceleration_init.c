@@ -41,6 +41,7 @@
 #include "drivers/accgyro/accgyro_mpu6050.h"
 #include "drivers/accgyro/accgyro_mpu6500.h"
 
+#include "drivers/accgyro/accgyro_spi_bmi088.h"
 #include "drivers/accgyro/accgyro_spi_bmi160.h"
 #include "drivers/accgyro/accgyro_spi_bmi270.h"
 #include "drivers/accgyro/accgyro_spi_bmi423.h"
@@ -285,6 +286,15 @@ retry:
         }
         FALLTHROUGH;
 #endif
+
+#if ENABLE_ACCGYRO_BMI088
+    case ACC_BMI088:
+        if (bmi088SpiAccDetect(dev, gyroDeviceConfig(firstEnabledGyro()))) {
+            accHardware = ACC_BMI088;
+            break;
+        }
+        FALLTHROUGH;
+#endif // ENABLE_ACCGYRO_BMI088
 
 #ifdef USE_ACCGYRO_BMI160
     case ACC_BMI160:

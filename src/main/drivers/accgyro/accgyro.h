@@ -73,6 +73,9 @@ typedef enum {
     GYRO_BMI423,
     GYRO_VIRTUAL,
     GYRO_LSM6DSV32X,
+#if ENABLE_ACCGYRO_BMI088
+    GYRO_BMI088,
+#endif // ENABLE_ACCGYRO_BMI088
     GYRO_HARDWARE_COUNT
 } gyroHardware_e;
 
@@ -89,6 +92,9 @@ typedef enum {
 typedef enum {
     GYRO_RATE_1_kHz,
     GYRO_RATE_1100_Hz,
+#if ENABLE_ACCGYRO_BMI088
+    GYRO_RATE_2_kHz,
+#endif // ENABLE_ACCGYRO_BMI088
     GYRO_RATE_3200_Hz,
     GYRO_RATE_6400_Hz,
     GYRO_RATE_6664_Hz,

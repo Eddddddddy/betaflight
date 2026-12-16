@@ -194,6 +194,21 @@ baro_ms5611_unittest_DEFINES := \
                 USE_BARO_MS5611= \
                 USE_BARO_SPI_MS5611=
 
+accgyro_spi_bmi088_unittest_SRC := \
+		$(TEST_DIR)/atomic_stubs.c \
+		$(USER_DIR)/drivers/accgyro/accgyro_mpu.c \
+		$(USER_DIR)/drivers/accgyro/accgyro_spi_bmi088.c \
+		$(USER_DIR)/drivers/accgyro/gyro_sync.c
+
+accgyro_spi_bmi088_unittest_DEFINES := \
+                ENABLE_ACCGYRO_BMI088=1 \
+                USE_ACCGYRO_ICM45686= \
+                USE_SPI_GYRO= \
+                USE_DMA= \
+                GYRO_COUNT=2 \
+                GYRO_2_ACC_CS_PIN=PB4 \
+                DEFIO_TAG__PB4=0x24
+
 accgyro_spi_icm426xx_unittest_SRC := \
 		$(USER_DIR)/drivers/accgyro/accgyro_spi_icm426xx.c
 

@@ -227,7 +227,10 @@ typedef enum {
     ICM_45686_SPI,
     ICM_56686_SPI,
     ICM_40609_SPI,
-    LSM6DSV32X_SPI
+    LSM6DSV32X_SPI,
+#if ENABLE_ACCGYRO_BMI088
+    BMI_088_SPI,
+#endif // ENABLE_ACCGYRO_BMI088
 } mpuSensor_e;
 
 typedef enum {

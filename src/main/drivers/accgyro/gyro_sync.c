@@ -52,6 +52,13 @@ uint16_t gyroSetSampleRate(gyroDev_t *gyro)
     uint16_t accSampleRateHz;
 
     switch (gyro->mpuDetectionResult.sensor) {
+#if ENABLE_ACCGYRO_BMI088
+        case BMI_088_SPI:
+            gyro->gyroRateKHz = GYRO_RATE_2_kHz;
+            gyroSampleRateHz = 2000;
+            accSampleRateHz = 800;
+            break;
+#endif // ENABLE_ACCGYRO_BMI088
         case BMI_160_SPI:
             gyro->gyroRateKHz = GYRO_RATE_3200_Hz;
             gyroSampleRateHz = 3200;

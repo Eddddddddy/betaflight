@@ -144,10 +144,15 @@
 // normalize serial ports definitions
 #include "serial_post.h"
 
+#ifndef ENABLE_ACCGYRO_BMI088
+#define ENABLE_ACCGYRO_BMI088 0
+#endif
+
 #if defined(USE_ACC) \
     && !defined(USE_ACC_MPU6000) \
     && !defined(USE_ACC_MPU6050) \
     && !defined(USE_ACC_MPU6500) \
+    && !ENABLE_ACCGYRO_BMI088 \
     && !defined(USE_ACCGYRO_BMI160) \
     && !defined(USE_ACCGYRO_BMI270) \
     && !defined(USE_ACCGYRO_BMI423) \
@@ -178,6 +183,7 @@
 #if defined(USE_GYRO) \
     && !defined(USE_GYRO_MPU6050) \
     && !defined(USE_GYRO_MPU6500) \
+    && !ENABLE_ACCGYRO_BMI088 \
     && !defined(USE_ACCGYRO_BMI160) \
     && !defined(USE_ACCGYRO_BMI270) \
     && !defined(USE_ACCGYRO_BMI423) \
@@ -651,7 +657,8 @@
 #endif
 
 // Generate USE_SPI_GYRO
-#if defined(USE_GYRO_SPI_ICM20689) || defined(USE_GYRO_SPI_MPU6000) || defined(USE_GYRO_SPI_MPU6500) || defined(USE_GYRO_SPI_MPU9250) \
+#if ENABLE_ACCGYRO_BMI088 \
+    || defined(USE_GYRO_SPI_ICM20689) || defined(USE_GYRO_SPI_MPU6000) || defined(USE_GYRO_SPI_MPU6500) || defined(USE_GYRO_SPI_MPU9250) \
     || defined(USE_GYRO_L3GD20) || defined(USE_ACCGYRO_BMI160) || defined(USE_ACCGYRO_BMI270) || defined(USE_ACCGYRO_BMI423) \
     || defined(USE_GYRO_SPI_ICM42605) || defined(USE_ACCGYRO_ICM42622P) || defined(USE_ACCGYRO_ICM42686P) || defined(USE_GYRO_SPI_ICM42688P) \
     || defined(USE_ACCGYRO_ICM56686) \

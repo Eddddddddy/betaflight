@@ -41,6 +41,7 @@
 #include "drivers/accgyro/accgyro_mpu6050.h"
 #include "drivers/accgyro/accgyro_mpu6500.h"
 
+#include "drivers/accgyro/accgyro_spi_bmi088.h"
 #include "drivers/accgyro/accgyro_spi_bmi160.h"
 #include "drivers/accgyro/accgyro_spi_bmi270.h"
 #include "drivers/accgyro/accgyro_spi_bmi423.h"
@@ -322,6 +323,9 @@ void gyroInitSensor(gyroSensor_t *gyroSensor, const gyroDeviceConfig_t *config)
     case GYRO_BMI160:
     case GYRO_BMI270:
     case GYRO_BMI423:
+#if ENABLE_ACCGYRO_BMI088
+    case GYRO_BMI088:
+#endif // ENABLE_ACCGYRO_BMI088
     case GYRO_MPU6000:
     case GYRO_MPU6500:
     case GYRO_MPU9250:
@@ -514,6 +518,15 @@ STATIC_UNIT_TESTED gyroHardware_e gyroDetect(gyroDev_t *dev)
         }
         FALLTHROUGH;
 #endif
+
+#if ENABLE_ACCGYRO_BMI088
+    case GYRO_BMI088:
+        if (bmi088SpiGyroDetect(dev, gyroConfig()->gyro_hardware_lpf)) {
+            gyroHardware = GYRO_BMI088;
+            break;
+        }
+        FALLTHROUGH;
+#endif // ENABLE_ACCGYRO_BMI088
 
 #ifdef USE_ACCGYRO_BMI160
     case GYRO_BMI160:

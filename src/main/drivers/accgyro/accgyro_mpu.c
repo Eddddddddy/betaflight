@@ -45,6 +45,7 @@
 #include "drivers/accgyro/accgyro.h"
 #include "drivers/accgyro/accgyro_mpu6050.h"
 #include "drivers/accgyro/accgyro_mpu6500.h"
+#include "drivers/accgyro/accgyro_spi_bmi088.h"
 #include "drivers/accgyro/accgyro_spi_bmi160.h"
 #include "drivers/accgyro/accgyro_spi_bmi270.h"
 #include "drivers/accgyro/accgyro_spi_bmi423.h"
@@ -419,6 +420,9 @@ static gyroSpiDetectFn_t gyroSpiDetectFnTable[] = {
 #ifdef USE_ACCGYRO_ICM40609D
     icm40609SpiDetect,
 #endif
+#if ENABLE_ACCGYRO_BMI088
+    bmi088Detect,
+#endif // ENABLE_ACCGYRO_BMI088
     NULL // Avoid an empty array
 };
 
@@ -464,6 +468,9 @@ void mpuPreInit(const struct gyroDeviceConfig_s *config)
 {
 #ifdef USE_SPI_GYRO
     ioPreinitByTag(config->csnTag, IOCFG_IPU, PREINIT_PIN_STATE_HIGH);
+#if ENABLE_ACCGYRO_BMI088
+    ioPreinitByTag(bmi088AccCsTag(config->index), IOCFG_IPU, PREINIT_PIN_STATE_HIGH);
+#endif // ENABLE_ACCGYRO_BMI088
 #else
     UNUSED(config);
 #endif
